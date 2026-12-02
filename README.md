@@ -127,4 +127,50 @@ Install the required Python libraries using:
 
 ```bash
 pip install pandas numpy matplotlib seaborn plotly scikit-learn jupyter
+```
+
+How to Run the Project
+1. Download the notebook and the diabetic_data.csv dataset.
+2. Install the required libraries listed above.
+3. Open the notebook in Google Colab or Jupyter Notebook.
+4. If using Google Colab, upload the dataset to Google Drive.
+5. Update the dataset path in the first code cell if necessary.
+6. Run the notebook cells from top to bottom.
+7. Review the generated plots, cross-validation results, test results, and ROC curves.
+The current Google Drive path used in the notebook is:
+/content/drive/MyDrive/CS-133 Dataset/diabetic_data.csv
+
+
+If the dataset is stored in another location, replace this path in the first code cell:
+df = pd.read_csv('/content/drive/MyDrive/CS-133 Dataset/diabetic_data.csv')
+
+
+Output Files
+The notebook creates:
+- diabetic_clean.csv — cleaned data used for analysis
+- cv_model_results.csv — cross-validation and hyperparameter-tuning results
+- test_model_results.csv — final test-set model performance
+The notebook also displays:
+- Age-group readmission plots
+- An interactive length-of-stay Plotly plot
+- A numeric correlation heatmap
+- HbA1c readmission comparisons
+- Medication boxplots
+- Model comparison results
+- Test-set ROC curves
+Limitations
+The dataset was collected from 1999 to 2008, so it may not fully represent current hospital practices.
+
+Many laboratory and clinical measurements are missing. For example, weight and HbA1c-related information are unavailable for many patients.
+
+The dataset does not include some potentially important predictors, such as:
+- Follow-up care after discharge
+- Social and economic factors
+- Current vital signs
+- More detailed laboratory measurements
+- Medication information after discharge
+- More recent hospital information
+The model's ROC-AUC was modest, which suggests that the available variables do not strongly separate patients who will be readmitted from those who will not.
+
+This project is for educational purposes and should not be used as a clinical decision-making system.
 
